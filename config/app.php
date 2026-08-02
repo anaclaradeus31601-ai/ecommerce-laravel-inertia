@@ -66,7 +66,9 @@ return [
     */
 
     'timezone' => 'UTC',
-
+    'aliases' => [
+        'Files' => Illuminate\Support\Facades\File::class,
+    ],
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
@@ -122,5 +124,6 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+  
 
 ];

@@ -7,6 +7,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use Database\Factories\UserFactory;
 
 class UserSeeder extends Seeder
 {
@@ -16,11 +17,7 @@ class UserSeeder extends Seeder
 
     public function run(): void
     {
-        User::create([
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'password' =>Hash::make('password'),
-        ]);
+        User::factory(5);
     
     }
 

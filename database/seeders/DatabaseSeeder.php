@@ -2,14 +2,15 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Categoria;
+use App\Models\Produto;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
-    use UserSeeder;
 
     /**
      * Seed the application's database.
@@ -18,8 +19,12 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            ProdutoSeeder::class,
         ]);
 
-       User::factory(10)->create(10);
+        $categorias = Categoria::factory()->count(5)->create();
+        Produto::factory()->count(30)->create([
+            'categoria_id' => $categorias->random()->id,
+        ]);
     }
 }

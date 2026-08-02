@@ -14,7 +14,7 @@ export default function Header({ auth }: { auth: PageProps['auth'] }) {
                 {/* Links Desktop - Ocultos no Mobile */}
                 <div className='hidden sm:flex gap-6 items-center'>
                     <Link className='hover:text-indigo-600' href={'/'}>Home</Link>
-                    <Link className='hover:text-indigo-600' href='#'>Produtos</Link>
+                    <Link className='hover:text-indigo-600' href={'/produtos'}>Produtos</Link>
                     
                     {auth.user ? (
                         <Link href={route('dashboard')} className='text-gray-700 font-medium'>
